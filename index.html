@@ -1,0 +1,205 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>メンタルヘルス×キャリア相談アプリ</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <!-- アプリのヘッダー -->
+  <header>
+    <h1>メンタルヘルス×キャリア相談</h1>
+    <nav>
+      <ul>
+        <li><a href="#home" class="nav-link" data-section="home">ホーム</a></li>
+        <li><a href="#mental" class="nav-link" data-section="mental">メンタルヘルス</a></li>
+        <li><a href="#career" class="nav-link" data-section="career">キャリア相談</a></li>
+        <li><a href="#about" class="nav-link" data-section="about">情報源</a></li>
+      </ul>
+    </nav>
+  </header>
+
+  <!-- コンテンツセクション -->
+  <main>
+    <!-- ホームセクション -->
+    <section id="home" class="app-section active">
+      <h2>あなたのウェルビーイングをサポート</h2>
+      <p>
+        このWebアプリは、30代の社会人を対象にした
+        メンタルヘルスの状態チェックや燃え尽き症候群の予防、
+        転職判断のサポートを目的としています。自分の状況を客観的に把握し、
+        不安やストレスを抱え込む前に解決のきっかけを提供します。
+      </p>
+      <p>上部のメニューから各機能にアクセスしてください。</p>
+    </section>
+
+    <!-- メンタルヘルスセクション -->
+    <section id="mental" class="app-section">
+      <h2>メンタルヘルスチェック</h2>
+      <p>
+        以下の質問に答えて、現在の疲労やストレス状態をチェックしましょう。
+        質問は日本リカバリー協会や労働政策研究・研修機構の調査結果を参考に作成しています。
+      </p>
+      <form id="burnout-form">
+        <div class="question">
+          <label>最近、仕事でやる気が出ないと感じることが多いですか？</label>
+          <select required name="q1">
+            <option value="">選択してください</option>
+            <option value="1">全くない</option>
+            <option value="2">ときどきある</option>
+            <option value="3">よくある</option>
+            <option value="4">常にある</option>
+          </select>
+        </div>
+        <div class="question">
+          <label>精神面の不調や不安を感じますか？</label>
+          <select required name="q2">
+            <option value="">選択してください</option>
+            <option value="1">ほとんどない</option>
+            <option value="2">少しある</option>
+            <option value="3">かなりある</option>
+            <option value="4">非常に強い</option>
+          </select>
+        </div>
+        <div class="question">
+          <label>睡眠時間は十分に取れていますか？</label>
+          <select required name="q3">
+            <option value="">選択してください</option>
+            <option value="1">7時間以上</option>
+            <option value="2">6〜7時間</option>
+            <option value="3">5〜6時間</option>
+            <option value="4">5時間未満</option>
+          </select>
+        </div>
+        <div class="question">
+          <label>仕事以外の楽しみやリラックスできる時間はありますか？</label>
+          <select required name="q4">
+            <option value="">選択してください</option>
+            <option value="1">十分ある</option>
+            <option value="2">ある程度ある</option>
+            <option value="3">あまりない</option>
+            <option value="4">全くない</option>
+          </select>
+        </div>
+        <div class="question">
+          <label>職場の人間関係にストレスを感じていますか？</label>
+          <select required name="q5">
+            <option value="">選択してください</option>
+            <option value="1">全く感じない</option>
+            <option value="2">少し感じる</option>
+            <option value="3">かなり感じる</option>
+            <option value="4">非常に感じる</option>
+          </select>
+        </div>
+        <button type="submit">チェックする</button>
+      </form>
+      <div id="burnout-result" class="result" hidden>
+        <!-- 結果表示エリア -->
+      </div>
+    </section>
+
+    <!-- キャリア相談セクション -->
+    <section id="career" class="app-section">
+      <h2>キャリア相談と転職判断サポート</h2>
+      <p>
+        30代のキャリアチェンジについて、多くの企業がポジティブに評価しています。
+        学情の調査では30代の異業種転職を受け入れる企業が40.1％、評価する企業が約6割でした
+        【636664115028146†L35-L70】。また、ストレスの要因としては給与・賞与（金銭面）や仕事内容、人間関係が挙げられています
+        【286666934386360†L241-L281】。
+      </p>
+      <p>
+        このセクションでは、転職を考える際に役立つ情報や自分自身の価値観・優先順位を整理するツールを提供します。
+      </p>
+      <div class="career-tools">
+        <button id="career-survey-btn">価値観チェック</button>
+        <button id="job-resources-btn">求人リソース</button>
+      </div>
+      <!-- 価値観チェックコンテナ -->
+      <div id="career-survey-container" class="collapsible" hidden>
+        <h3>価値観チェック</h3>
+        <p>あなたが仕事に求めるものを整理しましょう。</p>
+        <form id="career-form">
+          <div class="question">
+            <label>仕事で最も重視するのは何ですか？</label>
+            <select required name="c1">
+              <option value="">選択してください</option>
+              <option value="給与・賞与">給与・賞与</option>
+              <option value="仕事内容">仕事内容</option>
+              <option value="人間関係">職場の人間関係</option>
+              <option value="働き方の柔軟性">働き方の柔軟性</option>
+              <option value="社会的意義">社会的意義</option>
+            </select>
+          </div>
+          <div class="question">
+            <label>今後のキャリアで挑戦したいことは何ですか？</label>
+            <select required name="c2">
+              <option value="">選択してください</option>
+              <option value="新しい分野への転職">新しい分野への転職</option>
+              <option value="専門性の向上">専門性の向上</option>
+              <option value="管理職への昇進">管理職への昇進</option>
+              <option value="ワークライフバランス重視">ワークライフバランス重視</option>
+              <option value="まだ決めていない">まだ決めていない</option>
+            </select>
+          </div>
+          <div class="question">
+            <label>転職のタイミングを決めるうえで最も不安なことは何ですか？</label>
+            <select required name="c3">
+              <option value="">選択してください</option>
+              <option value="経済面">経済面</option>
+              <option value="スキルや経験">スキルや経験</option>
+              <option value="家族とのバランス">家族とのバランス</option>
+              <option value="業界の将来性">業界の将来性</option>
+              <option value="不安はない">不安はない</option>
+            </select>
+          </div>
+          <button type="submit">診断する</button>
+        </form>
+        <div id="career-result" class="result" hidden></div>
+      </div>
+      <!-- 求人リソースコンテナ -->
+      <div id="job-resources-container" class="collapsible" hidden>
+        <h3>求人リソース</h3>
+        <p>
+          30代に人気の求人サイトやエージェントを紹介します。キャリアチェンジを希望する方は、複数のルートから情報収集すると良いでしょう。
+        </p>
+        <ul>
+          <li><a href="https://re-katsu.jp" target="_blank" rel="noopener">Ｒｅ就活（学情）</a> – 20～30代専門の転職サイト</li>
+          <li><a href="https://doda.jp" target="_blank" rel="noopener">doda</a> – 総合転職サイト、30代向けの求人が豊富</li>
+          <li><a href="https://www.mynavi.jp" target="_blank" rel="noopener">マイナビ転職</a> – 業界別の特集が充実</li>
+          <li><a href="https://www.indeed.com" target="_blank" rel="noopener">Indeed</a> – 幅広い職種を網羅</li>
+        </ul>
+      </div>
+    </section>
+
+    <!-- 情報源セクション -->
+    <section id="about" class="app-section">
+      <h2>調査・統計の情報源</h2>
+      <p>
+        本アプリの設計には、以下の統計や調査結果を参考にしています。
+      </p>
+      <ul class="sources">
+        <li>
+          労働政策研究・研修機構の2025年企業アンケートによると、「心の病」が多い年齢層は10～20代が37.6％、次いで30代が33.5％であり、会社の理念や経営方針が従業員に浸透している企業では心の病の増加が少ないことが分かりました【950652551242641†L51-L58】【950652551242641†L94-L103】。
+        </li>
+        <li>
+          チューリッヒ生命の2025年ビジネスパーソン調査では、仕事上のストレス要因のトップは「給与・賞与（金銭面）」で23.1％、次いで「仕事内容」（17.6％）、「上司・部下以外の人間関係」（15.9％）であり、42.9％の人が精神面の不調や不安を感じていると回答しました【286666934386360†L229-L283】。
+        </li>
+        <li>
+          学情の企業調査では、30代のキャリアチェンジを受け入れている企業は40.1％で、約6割の企業がキャリアチェンジを評価すると回答しています【636664115028146†L35-L70】。
+        </li>
+        <li>
+          日本リカバリー協会の「ココロの体力測定」では、30代の疲労が最も深刻で、特に30代女性の「元気な人」は9.2％しかいないことが報告されています【332302868977242†L80-L84】。
+        </li>
+      </ul>
+    </section>
+  </main>
+
+  <!-- フッター -->
+  <footer>
+    <p>© 2026 メンタルヘルス×キャリア相談アプリ</p>
+  </footer>
+
+  <script src="script.js"></script>
+</body>
+</html>
